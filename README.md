@@ -6,10 +6,12 @@ Responsive Telectro membership website with Supabase-backed account authenticati
 
 - Account signup/login and email confirmation through Supabase Auth
 - Member application with contact and delivery details
+- Manual payment confirmation and admin-only application review
 - Private member view protected by PostgreSQL row-level security
-- Admin-only application review and status updates
 - Server-side new-application email notification through Resend
 - Responsive premium dark UI with reduced-motion support
+
+Members see the admin's bank-transfer details after signup and submit an application when they say they have paid. Submissions remain pending and the member dashboard stays locked until an admin independently verifies the payment and reviews the application. The member's click is only a request for review; it does not mark a payment as paid.
 
 The listed offer is ₦75,000 for a five-month membership, with one mobile phone and three power banks stated as benefits. Confirm final eligibility, terms, availability, delivery coverage, refunds, and consumer disclosures before accepting applications or payment.
 
@@ -33,9 +35,9 @@ The code is integration-ready, but it will not authenticate or persist records u
 6. Create the first admin by registering its account, then run the commented role-promotion SQL at the bottom of `supabase/schema.sql` with the actual admin email. Keep admin access limited to trusted staff.
 7. Deploy the static website (for example, on Vercel or GitHub Pages) and set the matching Supabase Auth redirect URL.
 
-## Payment and withdrawals
+## Manual payment review
 
-This application does **not** collect payments or move money. An admin can mark payment as confirmed only after independently checking the official payment records. No withdrawal feature is included because withdrawals are not part of the membership offer described for this site. To add real payment processing later, integrate a regulated payment provider on the server side and verify signed provider webhooks; never trust a browser-side “paid” button or accept bank PINs/OTPs.
+The website displays the configured admin bank-transfer details; it does not process payments through an online provider. Members submit their application after making payment, and the application remains pending until an admin independently checks the payment records and updates the application. No withdrawal feature is included. Never trust a browser-side payment claim as proof of payment, and never ask members for bank PINs, passwords, or OTPs.
 
 ## Local preview
 

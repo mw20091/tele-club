@@ -4,40 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#070b14">
-  <title>Confirm membership payment | TELECTRO</title>
+  <title>Membership payment | TELECTRO</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/supabase-config.js"></script>
   <style>
-    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070b14;color:#f1f4fb;font:15px/1.55 system-ui,sans-serif}.wrap{width:min(680px,calc(100% - 32px));margin:32px auto}.card{background:#0f1626;border:1px solid #ffffff17;border-radius:16px;padding:22px;margin-top:16px}.eyebrow{color:#38d0c4;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:1.5px}h1{margin:8px 0}h2{margin-top:0}.muted{color:#8f9bb3}.details{display:grid;gap:10px}.detail{background:#151d31;border:1px solid #ffffff12;border-radius:12px;padding:12px}.detail small{display:block;color:#8f9bb3}.detail b{font-size:17px}.f{margin:12px 0}.f label{display:block;margin-bottom:5px;color:#8f9bb3;font-size:12px;font-weight:700}.f input,.f textarea{width:100%;background:#070b14;color:#f1f4fb;border:1px solid #ffffff17;border-radius:10px;padding:11px 12px;font:inherit}.check{display:flex;gap:10px;align-items:flex-start}.check input{margin-top:4px}.b{border:0;border-radius:11px;padding:12px 16px;font-weight:750;color:#fff;background:linear-gradient(135deg,#4f7cff,#6a5cff);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}.b:disabled{opacity:.55;cursor:not-allowed}.wa{background:#1f8f55}.actions{display:flex;gap:10px;flex-wrap:wrap}.msg{min-height:22px;color:#8f9bb3}.msg.error{color:#ff6b7d}.msg.success{color:#3ddc97}
+    :root{color-scheme:dark;--bg:#070b14;--card:#0f1626;--line:#ffffff18;--ink:#f1f4fb;--muted:#9ba7bd;--accent:#4f7cff;--error:#ff6b7d;--success:#3ddc97}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(680px,calc(100% - 32px));margin:32px auto}.muted{color:var(--muted)}a{color:inherit}.card{margin-top:20px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:16px}.eyebrow{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}h1{margin:8px 0;font-size:clamp(25px,6vw,34px);line-height:1.2}h2{margin:6px 0;font-size:21px}.details{display:grid;gap:12px;margin:20px 0}.detail{padding:14px;border:1px solid var(--line);border-radius:12px}.detail small,.detail b{display:block}.detail small{margin-bottom:3px;color:var(--muted)}.detail b{font-size:18px;overflow-wrap:anywhere}.notice{padding:12px 14px;border-left:3px solid var(--accent);background:#4f7cff12;border-radius:8px;color:var(--muted)}.field{margin:16px 0}.field label{display:block;margin-bottom:6px;font-weight:650}.field input,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid #4f7cff80;border-color:var(--accent)}button{width:100%;padding:13px;border:0;border-radius:10px;background:var(--accent);color:white;font:inherit;font-weight:750;cursor:pointer}button:disabled{opacity:.65;cursor:wait}.msg{min-height:24px;margin:12px 0 0;color:var(--muted)}.msg.error{color:var(--error)}.msg.success{color:var(--success)}.loading{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);transition:opacity .2s,visibility .2s}.loading.done{opacity:0;visibility:hidden}.spinner{width:38px;height:38px;border:3px solid #ffffff25;border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation-duration:1.8s}.loading{transition:none}}
   </style>
 </head>
 <body>
+  <div id="loading" class="loading" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>Loading your payment details…</span></div>
   <main class="wrap">
-    <a href="/" class="muted">← Back to Telectro</a>
+    <a class="muted" href="/">← Back to Telectro</a>
     <section class="card">
-      <div class="eyebrow">Step 1 of 2 · Membership payment</div>
+      <div class="eyebrow">Membership payment</div>
       <h1>Pay your membership fee</h1>
-      <p class="muted">Send <b>₦75,000</b> to the account below, then confirm your payment with the admin.</p>
-      <div class="details">
+      <p class="muted">Send <b>₦75,000</b> using your bank app or another trusted payment method to the account below.</p>
+      <div class="details" aria-label="Admin payment account details">
         <div class="detail"><small>Bank</small><b>OPay</b></div>
         <div class="detail"><small>Account number</small><b>6541065478</b></div>
         <div class="detail"><small>Account name</small><b>DIVINE CHINONSO NWABUDE</b></div>
       </div>
-      <p class="muted">Telectro never asks for your PIN, password, OTP or card details.</p>
-      <label class="check"><input id="paidCheck" type="checkbox"><span>I confirm that I have sent the membership payment to the account above.</span></label>
-      <div class="actions" style="margin-top:16px"><a id="whatsapp" class="b wa" target="_blank" rel="noopener" href="#">Send proof on WhatsApp</a></div>
+      <p class="notice">After paying, submit your details below. Your account will remain locked while an admin manually checks your payment. Clicking the button does not confirm payment automatically. Never share your PIN, password, OTP, or card details.</p>
     </section>
 
     <section class="card">
-      <div class="eyebrow">Step 2 of 2 · Application details</div>
-      <h2>Complete your application</h2>
-      <p class="muted">Your dashboard remains locked until the admin independently confirms the payment.</p>
+      <div class="eyebrow">Manual admin review</div>
+      <h2>Submit for payment review</h2>
+      <p class="muted">Enter your delivery details and confirm that you have sent the payment. An admin must verify it before your membership is approved.</p>
       <form id="applicationForm">
-        <div class="f"><label for="fullName">Full name</label><input id="fullName" maxlength="120" autocomplete="name" required></div>
-        <div class="f"><label for="phone">Mobile number</label><input id="phone" type="tel" maxlength="30" required></div>
-        <div class="f"><label for="address">Delivery address</label><textarea id="address" maxlength="500" required></textarea></div>
-        <button id="submit" class="b" type="submit" disabled>Submit application</button>
-        <p id="message" class="msg" role="status"></p>
+        <div class="field"><label for="fullName">Full name</label><input id="fullName" maxlength="120" autocomplete="name" required></div>
+        <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" maxlength="30" autocomplete="tel" required></div>
+        <div class="field"><label for="address">Delivery address</label><textarea id="address" maxlength="500" autocomplete="street-address" required></textarea></div>
+        <button id="submit" type="submit">I've made the payment — submit for review</button>
+        <p id="message" class="msg" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -48,66 +47,69 @@
     const client = window.supabase && config.url && config.anonKey
       ? window.supabase.createClient(config.url, config.anonKey, { auth: { persistSession: true, autoRefreshToken: true } })
       : null;
+    const loading = document.getElementById('loading');
+    const form = document.getElementById('applicationForm');
     const message = document.getElementById('message');
-    const checkbox = document.getElementById('paidCheck');
     const submit = document.getElementById('submit');
     let currentUser = null;
-
-    function say(text, kind='') { message.textContent = text; message.className = 'msg ' + kind; }
+    const say = (text, kind = '') => { message.textContent = text; message.className = 'msg ' + kind; };
+    const finishLoading = () => loading.classList.add('done');
 
     async function init() {
-      if (!client) return say('Authentication is not configured.', 'error');
-      const { data: { user } } = await client.auth.getUser();
-      if (!user) { location.replace('/'); return; }
-      currentUser = user;
-      const profile = await client.from('profiles').select('full_name,role').eq('id', user.id).maybeSingle();
-      if (profile.data?.role === 'admin') { location.replace('/'); return; }
-      document.getElementById('fullName').value = profile.data?.full_name || '';
-
-      const application = await client.from('applications').select('application_status,payment_status').eq('user_id', user.id).maybeSingle();
-      if (application.data) { location.replace('/'); return; }
-
-      const phone = user.phone || '';
-      document.getElementById('phone').value = phone;
-      const text = encodeURIComponent(`Hello Telectro Admin, I have paid ₦75,000 for membership. My account/phone: ${phone || '(member phone)'}.`);
-      document.getElementById('whatsapp').href = `https://wa.me/2347039905728?text=${text}`;
+      if (!client) { finishLoading(); return say('Authentication is not configured. Please contact Telectro support.', 'error'); }
+      try {
+        const { data: { user }, error } = await client.auth.getUser();
+        if (error || !user) { location.replace('/'); return; }
+        currentUser = user;
+        const { data: profile } = await client.from('profiles').select('full_name,role').eq('id', user.id).maybeSingle();
+        if (profile?.role === 'admin') { location.replace('/'); return; }
+        document.getElementById('fullName').value = profile?.full_name || user.user_metadata?.full_name || '';
+        document.getElementById('phone').value = user.phone || '';
+        const { data: application, error: applicationError } = await client.from('applications').select('user_id').eq('user_id', user.id).maybeSingle();
+        if (applicationError) { finishLoading(); return say('Could not check your application. Please refresh and try again.', 'error'); }
+        if (application) { location.replace('/'); return; }
+      } catch (_) {
+        finishLoading();
+        return say('Could not load your account. Please refresh and try again.', 'error');
+      }
+      finishLoading();
     }
 
-    checkbox.addEventListener('change', () => { submit.disabled = !checkbox.checked; });
-
-    document.getElementById('applicationForm').addEventListener('submit', async event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!client || !currentUser) return say('Please sign in again.', 'error');
-      if (!checkbox.checked) return say('Confirm that you sent the payment first.', 'error');
+      if (!client || !currentUser) return say('Please sign in again before submitting.', 'error');
       submit.disabled = true;
-      say('Submitting…');
-
+      submit.innerHTML = '<span class="spinner" aria-hidden="true" style="display:inline-block;width:17px;height:17px;vertical-align:middle;margin-right:8px"></span>Submitting for review…';
+      say('Your application is being submitted…');
       const fullName = document.getElementById('fullName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const address = document.getElementById('address').value.trim();
-      const application = await client.from('applications').insert({
-        user_id: currentUser.id,
-        full_name: fullName,
-        email: currentUser.email || phone,
-        phone,
-        address,
-        application_status: 'pending',
-        payment_status: 'pending',
-        delivery_status: 'not_started'
-      });
-
-      if (application.error) {
-        submit.disabled = false;
-        return say(application.error.code === '23505' ? 'You already have an application.' : 'Could not submit. Check your details and try again.', 'error');
+      try {
+        const { error } = await client.from('applications').insert({
+          user_id: currentUser.id,
+          full_name: fullName,
+          email: currentUser.email || phone,
+          phone,
+          address,
+          application_status: 'pending',
+          payment_status: 'pending',
+          delivery_status: 'not_started'
+        });
+        if (error) {
+          say(error.code === '23505' ? 'You already have an application. Returning to your dashboard…' : 'Could not submit. Check your details and try again.', error.code === '23505' ? 'success' : 'error');
+          if (error.code === '23505') setTimeout(() => location.replace('/'), 900);
+          return;
+        }
+        say('Submitted. Your account is locked until an admin manually verifies your payment.', 'success');
+        setTimeout(() => location.replace('/'), 1200);
+      } catch (_) {
+        say('Could not submit. Check your connection and try again.', 'error');
+      } finally {
+        if (document.body.contains(submit)) {
+          submit.disabled = false;
+          submit.textContent = "I've made the payment — submit for review";
+        }
       }
-
-      await client.from('payment_confirmations').insert({
-        user_id: currentUser.id,
-        status: 'pending'
-      });
-
-      say('Application submitted. Send payment proof to the admin on WhatsApp.', 'success');
-      setTimeout(() => location.replace('/'), 1200);
     });
 
     init();
