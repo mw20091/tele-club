@@ -145,7 +145,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 const C=window.TELECTRO_CONFIG||{},$=id=>document.getElementById(id);let sb=null,U=null,P=null,M={},A={tab:'queue',q:''},chan=null,poll=null,seq=0,mode='login',toastTimer;
 if(window.supabase&&C.url&&C.anonKey)sb=window.supabase.createClient(C.url,C.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ngn=n=>'₦'+Number(n||0).toLocaleString('en-NG'),dt=d=>d?new Date(d).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—',mo=m=>new Date(m+'T00:00:00').toLocaleDateString('en-NG',{month:'short',year:'numeric'}),cap=s=>String(s||'').replaceAll('_',' '),sum=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
+const ngn=n=>'₦'+Number(n||0).toLocaleString('en-NG'),dt=d=>d?new Date(String(d).length===10?d+'T12:00:00':d).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—',dateInput=d=>d?String(d).slice(0,10):'',dateAtNoon=d=>d?new Date(d+'T12:00:00').toISOString():null,mo=m=>new Date(m+'T00:00:00').toLocaleDateString('en-NG',{month:'short',year:'numeric'}),cap=s=>String(s||'').replaceAll('_',' '),sum=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
 const statusClass=s=>['paid','approved','confirmed','delivered'].includes(s)?'g':['failed','rejected'].includes(s)?'r':s==='not_started'?'n':'';
 const pill=s=>`<span class="pill ${statusClass(s)}">${esc(cap(s))}</span>`;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('on'),3200)}
@@ -178,6 +178,68 @@ async function loadAdmin(mine){const d=await pullAdmin();if(mine!==seq)return;Ob
 const who=u=>A.apps.find(x=>x.user_id===u)?.full_name||'Member';
 function adminTop(){const c=f=>A.apps.filter(f).length,paid=A.pays.filter(x=>x.status==='paid'),planned=A.pays.filter(x=>x.status==='planned'),pend=c(x=>x.application_status==='pending'),approved=c(x=>x.application_status==='approved'),rejected=c(x=>x.application_status==='rejected'),confirmed=c(x=>x.payment_status==='confirmed'),delivered=c(x=>x.delivery_status==='delivered');return`<div class="hd"><div><div class="eb">Admin</div><h1>Operations dashboard</h1></div><button class="b q sm" data-act="aref">Refresh</button></div><div class="kps">${kp('Pending review',pend,'Needs your decision',pend?'hl':'')}${kp('Members',approved,'Approved')}${kp('Total paid out',ngn(sum(paid)),'Marked paid')}${kp('Scheduled',ngn(sum(planned)),'Planned payouts')}${kp('Payments confirmed',confirmed,'of '+A.apps.length)}${kp('Delivered',delivered,'Completed orders')}</div><div class="g2"><div class="card"><h3>Payouts</h3><p class="sub">Totals from payout records</p><div class="big">${ngn(sum(paid))}</div><p class="sub">${paid.length} paid records · ${planned.length} planned</p></div><div class="card"><h3>Applications</h3><p class="sub">By decision</p><p>Approved ${approved} · Pending ${pend} · Rejected ${rejected}</p></div></div><div class="g2"><div class="card"><h3>Member funnel</h3><p class="sub">Application to delivery</p><p>Applied <b>${A.apps.length}</b> · Approved <b>${approved}</b> · Payment confirmed <b>${confirmed}</b> · Delivered <b>${delivered}</b></p></div><div class="card"><h3>Recent applications</h3><ul class="feed">${A.apps.slice(0,5).map(x=>`<li><i style="background:var(--acc)"></i><div><b>${esc(x.full_name)}</b> applied ${dt(x.created_at)}</div>${pill(x.application_status)}</li>`).join('')||'<li>No activity yet.</li>'}</ul></div></div><div class="tabs admin">${[['queue','Review queue'],['members','Members'],['pay','Payouts']].map(([k,l])=>`<button class="${A.tab===k?'on':''}" data-tab="${k}">${l}${k==='queue'&&pend?' ('+pend+')':''}</button>`).join('')}</div>`}
 function drawAdmin(){if(A.err){$('app').innerHTML='<div class="card" style="margin-top:32px"><h3>Couldn’t load admin data</h3><p class="sub">Check that both Supabase schema files are installed and admin RLS policies are active.</p></div>';return}let h=adminTop();if(A.tab==='queue'){const l=A.apps.filter(x=>x.application_status==='pending');h+=`<div class="card"><h3>Review queue</h3><p class="sub">Approving unlocks the member dashboard.</p>${l.length?l.map(m=>`<div class="rev"><div><b>${esc(m.full_name)}</b> ${pill(m.payment_status)}<br><span class="sub">${esc(m.email)} · ${esc(m.phone)}<br>${esc(m.address)} · applied ${dt(m.created_at)}</span></div><div style="display:flex;gap:8px"><button class="b ok sm" data-s="${m.user_id}|application_status|approved">Approve</button><button class="b no sm" data-s="${m.user_id}|application_status|rejected">Reject</button></div></div>`).join(''):'<div class="em">All caught up. No applications waiting.</div>'}</div>`}if(A.tab==='members'){const q=A.q.toLowerCase(),l=A.apps.filter(m=>!q||(m.full_name+m.email+m.phone).toLowerCase().includes(q)),sel=(m,k,opts)=>`<select data-s2="${m.user_id}|${k}">${opts.map(v=>`<option value="${v}"${m[k]===v?' selected':''}>${esc(cap(v))}</option>`).join('')}</select>`;h+=`<div class="card"><h3>Members</h3><p class="sub">Status changes save instantly. Bank numbers are masked by default.</p><div class="f"><input id="aq" placeholder="Search name, email or phone" value="${esc(A.q)}" style="max-width:320px"></div><div class="tw"><table><thead><tr><th>Member</th><th>Joined</th><th>Bank</th><th>Application</th><th>Payment</th><th>Delivery</th><th>Paid out</th></tr></thead><tbody>${l.length?l.map(m=>{const b=A.bank.get(m.user_id),total=sum(A.pays.filter(x=>x.user_id===m.user_id&&x.status==='paid'));return`<tr><td><b>${esc(m.full_name)}</b><br>${esc(m.email)}<br>${esc(m.phone)}</td><td>${dt(m.approved_at||m.created_at)}</td><td>${b?`${esc(b.account_name)}<br>${esc(b.bank_name)}<br>••••${esc(b.account_number.slice(-4))} <button class="lk" data-rv="${esc(b.account_number)}">reveal</button>`:'Not provided'}</td><td>${sel(m,'application_status',['pending','approved','rejected'])}</td><td>${sel(m,'payment_status',['pending','confirmed','rejected'])}</td><td>${sel(m,'delivery_status',['not_started','preparing','dispatched','delivered'])}</td><td>${ngn(total)}<br><button class="lk" data-pf="${m.user_id}">+ payout</button></td></tr>`}).join(''):'<tr><td class="em" colspan="7">No matches.</td></tr>'}</tbody></table></div></div>`}if(A.tab==='pay'){h+=`<div class="card"><h3>Record a payout</h3><p class="sub">One record per member per month. Mark paid only after confirming the transfer.</p><form id="pf"><div class="kps"><div class="f"><label>Member</label><select name="u" required>${A.apps.filter(x=>x.application_status==='approved').map(m=>`<option value="${m.user_id}"${A.pu===m.user_id?' selected':''}>${esc(m.full_name)}</option>`).join('')||'<option value="">No approved members yet</option>'}</select></div><div class="f"><label>Month</label><input name="m" type="month" required></div><div class="f"><label>Amount (₦)</label><input name="a" type="number" min="1" step="0.01" required></div><div class="f"><label>Status</label><select name="s"><option>planned</option><option>paid</option><option>failed</option></select></div></div><div class="f"><label>Transfer reference (optional)</label><input name="r" maxlength="120"></div><button class="b" type="submit">Save payout</button><p class="msg" id="pm"></p></form></div><div class="card"><h3>Payout history</h3><div class="tw"><table><thead><tr><th>Member</th><th>Month</th><th>Amount</th><th>Status</th><th>Paid on</th><th>Reference</th><th></th></tr></thead><tbody>${A.pays.length?A.pays.map(x=>`<tr><td>${esc(who(x.user_id))}</td><td>${mo(x.payout_month)}</td><td>${ngn(x.amount)}</td><td>${pill(x.status)}</td><td>${dt(x.paid_at)}</td><td>${esc(x.reference||'—')}</td><td>${x.status!=='paid'?`<button class="b sm" data-pd="${x.user_id}|${x.payout_month}">Mark paid</button> `:''}<button class="lk" style="color:var(--bad)" data-dl="${x.user_id}|${x.payout_month}">Delete</button></td></tr>`).join(''):'<tr><td class="em" colspan="7">No payouts recorded yet.</td></tr>'}</tbody></table></div></div>`}$('app').innerHTML=h}
+function enhanceAdminPaymentControls(){
+ const app=$('app');
+ app.querySelectorAll('select[data-s2$="|payment_status"]').forEach(select=>{
+  const [userId]=select.dataset.s2.split('|'),row=select.closest('tr');
+  if(!row||row.querySelector('[data-save-payment]'))return;
+  const date=dateInput(A.apps.find(member=>member.user_id===userId)?.payment_confirmed_on);
+  const wrapper=document.createElement('div');
+  wrapper.className='admin-payment-editor';
+  wrapper.innerHTML=`<select data-payment-status="${esc(userId)}" aria-label="Membership payment status">${select.innerHTML}</select><label class="admin-payment-date">Date payment was received<input type="date" data-payment-date="${esc(userId)}" value="${esc(date)}"></label><button class="b sm" type="button" data-save-payment="${esc(userId)}">Save payment</button>`;
+  wrapper.querySelector('select').value=select.value;
+  select.replaceWith(wrapper);
+ });
+ app.querySelectorAll('button[data-pd]').forEach(button=>{
+  const cell=button.parentElement;
+  if(cell.querySelector('[data-pd-date]'))return;
+  const [userId,month]=button.dataset.pd.split('|');
+  const payout=A.pays.find(item=>item.user_id===userId&&item.payout_month===month);
+  const date=document.createElement('input');
+  date.type='date';date.dataset.pdDate='';date.value=dateInput(payout?.paid_at);
+  date.setAttribute('aria-label',`Administrator-entered paid date for ${who(userId)}`);
+  cell.insertBefore(date,button);
+ });
+ const form=$('pf');
+ if(form&&!form.querySelector('[name="paidOn"]')){
+  const field=document.createElement('div');
+  field.className='f';
+  field.innerHTML='<label for="payoutPaidOn">Date paid (enter the date verified by admin)</label><input id="payoutPaidOn" name="paidOn" type="date"><small>Required only when status is paid.</small>';
+  form.querySelector('[name="s"]').closest('.f').after(field);
+ }
+}
+const adminPaymentObserver=new MutationObserver(enhanceAdminPaymentControls);
+adminPaymentObserver.observe($('app'),{childList:true,subtree:true});
+document.addEventListener('click',async e=>{
+ const save=e.target.closest('[data-save-payment]'),paid=e.target.closest('[data-pd]');
+ if(!save&&!paid)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(save){
+  const userId=save.dataset.savePayment,status=document.querySelector(`[data-payment-status="${userId}"]`).value,date=document.querySelector(`[data-payment-date="${userId}"]`).value;
+  if(status==='confirmed'&&!date){toast('Enter the date payment was received before confirming.');return}
+  const {error}=await sb.from('applications').update({payment_status:status,payment_confirmed_on:status==='confirmed'?date:null}).eq('user_id',userId);
+  if(error){toast('Couldn’t save payment: '+error.message);return}
+  Object.assign(A,await pullAdmin());drawAdmin();toast(status==='confirmed'?'Payment confirmed with the recorded date.':'Payment status saved.');return;
+ }
+ const [userId,month]=paid.dataset.pd.split('|'),date=paid.parentElement.querySelector('[data-pd-date]')?.value;
+ if(!date){toast('Choose the verified payment date first.');return}
+ const {error}=await sb.from('member_payouts').update({status:'paid',paid_at:dateAtNoon(date)}).eq('user_id',userId).eq('payout_month',month);
+ if(error){toast('Couldn’t save payout: '+error.message);return}
+ Object.assign(A,await pullAdmin());drawAdmin();toast('Payout saved with the recorded date.');
+},true);
+document.addEventListener('submit',async e=>{
+ const form=e.target;
+ if(form.id!=='pf')return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!sb||!U)return;
+ const values=Object.fromEntries(new FormData(form)),button=form.querySelector('button[type=submit]');
+ if(values.s==='paid'&&!values.paidOn){say($('pm'),'Enter the date payment was received before marking it paid.','er');return}
+ button.disabled=true;
+ const {error}=await sb.from('member_payouts').upsert({user_id:values.u,payout_month:values.m+'-01',amount:Number(values.a),status:values.s,paid_at:values.s==='paid'?dateAtNoon(values.paidOn):null,reference:(values.r||'').trim()},{onConflict:'user_id,payout_month'});
+ button.disabled=false;
+ if(error)return say($('pm'),error.message,'er');
+ Object.assign(A,await pullAdmin());A.pu=null;drawAdmin();toast('Payout saved');
+},true);
 async function setStatus(u,f,v){const {error}=await sb.from('applications').update({[f]:v}).eq('user_id',u);if(error){toast('Couldn’t save: '+error.message);return}Object.assign(A,await pullAdmin());drawAdmin();toast(f==='application_status'&&v==='approved'?'Member approved. Dashboard unlocked.':'Saved')}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-act],[data-tab],[data-s],[data-rv],[data-pf],[data-pd],[data-dl]');if(!t)return;const d=t.dataset;if(d.act==='out')return signOut();if(d.act==='refresh')return refreshMember(true);if(d.act==='aref'){Object.assign(A,await pullAdmin());drawAdmin();toast('Up to date');return}if(d.tab){A.tab=d.tab;drawAdmin();return}if(d.s){const[u,f,v]=d.s.split('|');return setStatus(u,f,v)}if(d.rv){t.previousElementSibling.textContent=d.rv;t.remove();return}if(d.pf){A.pu=d.pf;A.tab='pay';drawAdmin();return}if(d.pd||d.dl){const[u,m]=(d.pd||d.dl).split('|'),r=d.pd?await sb.from('member_payouts').update({status:'paid',paid_at:new Date().toISOString()}).eq('user_id',u).eq('payout_month',m):await sb.from('member_payouts').delete().eq('user_id',u).eq('payout_month',m);if(r.error)return toast(r.error.message);Object.assign(A,await pullAdmin());drawAdmin();toast(d.pd?'Marked paid':'Deleted')}});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-s2]');if(s){const[u,f]=s.dataset.s2.split('|');setStatus(u,f,s.value)}});

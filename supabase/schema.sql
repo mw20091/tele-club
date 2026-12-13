@@ -36,6 +36,7 @@ create table if not exists public.applications (
   address text not null,
   application_status text not null default 'pending' check (application_status in ('pending','approved','rejected')),
   payment_status text not null default 'pending' check (payment_status in ('pending','confirmed','rejected')),
+  payment_confirmed_on date,
   delivery_status text not null default 'not_started' check (delivery_status in ('not_started','preparing','dispatched','delivered')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

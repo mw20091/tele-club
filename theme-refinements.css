@@ -59,3 +59,44 @@ hr,.section,.footer{border-color:#dfe5ee!important}
 #app button:focus-visible,#app a:focus-visible{outline:2px solid #247e83!important;outline-offset:3px}
 .wrap{color:#52627a!important}.wrap a,.back{color:#4567c7!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Saturated violet, coral and teal accents across the public site and workspaces. */
+:root{--blue:#6c3bff!important;--blue2:#ed4f91!important;--teal:#079a9a!important;--green:#108f68!important;--amber:#b15d00!important;--red:#c92a52!important}
+.logo i,.brand i,.brand b,.navlinks a:hover{color:#6c3bff!important}
+.btn-primary,.btn:not(.btn-quiet):not(.secondary),.button-primary,.primary,[type=submit],#app .b:not(.q){background:linear-gradient(115deg,#6c3bff,#e847a5 58%,#ff7552)!important;color:#fff!important}
+.btn-quiet,.secondary,.button-secondary,.btn-outline,.b.q{background:#f2ecff!important;color:#5731b7!important;border-color:#e0d1ff!important}
+.hero{background:linear-gradient(125deg,#211052,#5430a5 58%,#8d356f)!important}
+.hero:before{background:radial-gradient(500px 260px at 72% 20%,#ff70a744,transparent 70%),radial-gradient(400px 220px at 15% 40%,#24e0d533,transparent 70%)!important}
+.sec:nth-of-type(even){background:linear-gradient(135deg,#fff1f7,#f3efff 56%,#e9fbfa)!important}
+.landing-hero,#pub .landing-hero{background:linear-gradient(120deg,#24104e,#6232bd 56%,#a8397b)!important}
+.landing-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(400px 250px at 80% 10%,#ff875a55,transparent 72%),radial-gradient(380px 260px at 4% 92%,#12d9c244,transparent 70%);pointer-events:none}
+.landing-hero .wrap{position:relative;z-index:1}
+#pub .landing-tag{color:#6940dd!important}
+#pub .landing-hero .landing-tag{color:#ffe0a6!important}
+#pub .landing-section.landing-tint{background:linear-gradient(135deg,#fff0f6,#f2edff 55%,#e8fbfa)!important}
+.offer-card,.package-card,.benefit-card{border-color:#e8d8ff!important;box-shadow:0 16px 38px #562b8215!important}
+.benefit-card:nth-child(3n+1){border-top:4px solid #ff6b85!important}
+.benefit-card:nth-child(3n+2){border-top:4px solid #8854ff!important}
+.benefit-card:nth-child(3n){border-top:4px solid #05aaa2!important}
+.landing-step:nth-child(4n+1){background:linear-gradient(140deg,#fff0f4,#fff)!important}
+.landing-step:nth-child(4n+2){background:linear-gradient(140deg,#f2edff,#fff)!important}
+.landing-step:nth-child(4n+3){background:linear-gradient(140deg,#e9fbf8,#fff)!important}
+.landing-step:nth-child(4n){background:linear-gradient(140deg,#fff5e8,#fff)!important}
+.step-number{background:linear-gradient(135deg,#6c3bff,#e847a5)!important}
+#pub .landing-cta{background:linear-gradient(110deg,#5b2bc1,#d83d91 65%,#f76553)!important}
+#pub .landing-footer{background:linear-gradient(115deg,#211044,#34205f 64%,#174b59)!important}
+#pub .footer-row p{color:#efe8ff!important}
+.card,.benefit,.step,.portal-card,.application-card,.member-card,.summary-card,.dashboard-card{border-color:#e6dcf8!important}
+.pill.g,.badge.success{background:#dcfff0!important;color:#08734e!important;border-color:#a6f1d1!important}
+.pill.r,.badge.error{background:#ffe5ee!important;color:#b41445!important;border-color:#ffb6cd!important}
+.pill:not(.g):not(.r):not(.n),.badge.pending{background:#fff0d6!important;color:#925000!important;border-color:#ffd186!important}
+#app .tabs.admin button.on{background:#efe5ff!important;border-color:#d6bdff!important;color:#5a2abc!important}
+#app .tabs.admin{border-color:#e0d2f5!important}
+#app .kp:nth-child(3n+1){border-top:3px solid #ff718d!important}
+#app .kp:nth-child(3n+2){border-top:3px solid #8854ff!important}
+#app .kp:nth-child(3n){border-top:3px solid #08aaa2!important}
+#app .admin-payment-editor{display:grid;min-width:175px;gap:6px}
+#app .admin-payment-editor select,#app .admin-payment-editor input,#app [data-pd-date]{min-height:38px;max-width:180px;padding:7px 9px;border-radius:9px}
+#app .admin-payment-date{display:grid;gap:3px;font-size:10px}
+#app #pf input[name="paidOn"]{max-width:260px}
+@media(prefers-reduced-motion:reduce){.landing-hero:after{display:none}}

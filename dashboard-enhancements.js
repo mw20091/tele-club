@@ -12,7 +12,7 @@
   const $ = (id, root = document) => root.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
   const money = value => '₦' + Number(value || 0).toLocaleString('en-NG', { maximumFractionDigits: 2 });
-  const date = value => value ? new Date(value).toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' }) : '—';
+  const date = value => value ? new Date(String(value).length === 10 ? `${value}T12:00:00` : value).toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' }) : '—';
   const month = value => value ? new Date(value + (String(value).length === 7 ? '-01' : '') + 'T00:00:00').toLocaleDateString('en-NG', { month:'short', year:'numeric' }) : '—';
   const statusLabel = value => String(value || 'pending').replaceAll('_', ' ');
   const statusClass = value => ['paid','approved','confirmed','delivered','earned'].includes(value) ? 'good' : ['failed','rejected'].includes(value) ? 'bad' : 'pending';
@@ -45,10 +45,10 @@
       #app.tm-member .tm-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
       #app.tm-member .tm-head h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:0;color:#40516c}
       #app.tm-member .tm-head .tm-spacer{flex:1}
-      #app.tm-member .tm-card{padding:22px;border:1px solid #dfe5ee;border-radius:20px;background:#fff;box-shadow:0 10px 28px #32445e0b}
+      #app.tm-member .tm-card{padding:22px;border:1px solid #e6dcf8;border-radius:20px;background:#fff;box-shadow:0 12px 30px #563b8410}
       #app.tm-member .tm-card h2{font-size:19px;color:#40516c;margin:0 0 3px}
       #app.tm-member .tm-muted{color:#75839a;font-size:14px;line-height:1.6}
-      #app.tm-member .tm-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,#526fc2,#6879c8 58%,#56a69c);border:0}
+      #app.tm-member .tm-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,#562bc2,#bd3d9d 58%,#ed6a59);border:0}
       #app.tm-member .tm-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff20 50%,transparent 70%);transform:translateX(-110%);pointer-events:none}
       #app.tm-member .tm-hero.tm-shine::after{animation:tmShine 1.1s ease}
       @keyframes tmShine{to{transform:translateX(110%)}}
@@ -67,7 +67,7 @@
       #app.tm-member .tm-ring-label{position:absolute;text-align:center;color:#40516c}
       #app.tm-member .tm-ring-label b{display:block;font-size:30px;line-height:1.1;color:#40516c}
       #app.tm-member .tm-chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-      #app.tm-member .tm-chip{padding:5px 10px;border-radius:30px;background:#f0f3f8;color:#61718a;font-size:12px}
+      #app.tm-member .tm-chip{padding:5px 10px;border-radius:30px;background:#f1eaff;color:#5731b7;font-size:12px}
       #app.tm-member .tm-chip b{color:#40516c}
       #app.tm-member .tm-status{display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;text-transform:capitalize;font-size:12px;font-weight:700;white-space:nowrap}
       #app.tm-member .tm-status.good{background:#e8f4ec;color:#287653}
@@ -95,8 +95,20 @@
       #app.tm-member th,#app.tm-member td{padding:12px;text-align:left;border-bottom:1px solid #e7ebf2;color:#586981}
       #app.tm-member th{background:#f0f3f8;font-size:12px}
       #app.tm-member .tm-button{min-height:42px;padding:9px 14px;border:1px solid #d9e1ec;border-radius:11px;background:#eef2f8;color:#586981;font:inherit;font-weight:650;cursor:pointer}
-      #app.tm-member .tm-primary{border:0;color:#fff;background:linear-gradient(135deg,#5574c9,#6c69c3)}
+      #app.tm-member .tm-primary{border:0;color:#fff;background:linear-gradient(115deg,#6c3bff,#e847a5 58%,#ff7552)}
       #app.tm-member .tm-button:disabled{opacity:.6;cursor:wait}
+      #app.tm-member .tm-menu-wrap{position:relative}
+      #app.tm-member .tm-menu-trigger{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #e1d5f7;border-radius:14px;background:linear-gradient(145deg,#fff,#f7f1ff);color:#6033c2;font-size:24px;line-height:1}
+      #app.tm-member .tm-menu{position:absolute;z-index:15;top:calc(100% + 8px);right:0;min-width:210px;padding:7px;border:1px solid #e6dcf8;border-radius:15px;background:#fff;box-shadow:0 18px 42px #24104426}
+      #app.tm-member .tm-menu[hidden]{display:none}
+      #app.tm-member .tm-menu button{display:block;width:100%;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#4b3b69;text-align:left;font:inherit;cursor:pointer}
+      #app.tm-member .tm-menu button:hover,#app.tm-member .tm-menu button:focus-visible{background:#f3ebff;color:#5925bd}
+      #app.tm-member .tm-menu-divider{height:1px;margin:5px 4px;background:#eee7f8}
+      #app.tm-member .tm-package{background:linear-gradient(145deg,#fff,#fff3f8 55%,#f3efff)}
+      #app.tm-member .tm-package-price{margin:8px 0;color:#6b37d6;font-size:clamp(30px,5vw,42px);font-weight:850}
+      #app.tm-member .tm-package-products{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+      #app.tm-member .tm-package-products span{padding:7px 11px;border-radius:99px;background:#f1eaff;color:#5731b7;font-size:13px;font-weight:650}
+      #app.tm-member .tm-payment-date{color:#08734e;font-weight:700}
       #app.tm-member .tm-form{display:grid;gap:12px;margin-top:14px}
       #app.tm-member .tm-form label{display:grid;gap:6px;color:#66768d;font-size:13px}
       #app.tm-member .tm-form input{min-height:46px;padding:11px 13px;border:1px solid #cfd8e5;border-radius:11px;background:#fff;color:#40516c;font:inherit}
@@ -104,12 +116,12 @@
       #app.tm-member .tm-account-saved{display:grid;gap:10px;margin-top:14px;padding:15px;border:1px solid #dfe5ee;border-radius:15px;background:#f8fafc}
       #app.tm-member .tm-account-saved[hidden],#app.tm-member .tm-account-form[hidden]{display:none}
       #app.tm-member .tm-warning{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fbf3e3;color:#805d25;font-size:13px}
-      #app.tm-member .tm-referral{border-color:#dbe5f4;background:linear-gradient(145deg,#fff,#f6f9ff)}
+      #app.tm-member .tm-referral{border-color:#e4d7fb;background:linear-gradient(145deg,#fff,#fff1f7 55%,#f2edff)}
       #app.tm-member .tm-code{margin:12px 0;padding:12px;border:1px dashed #b9c7df;border-radius:12px;background:#f8faff;color:#40516c;font-weight:750;overflow-wrap:anywhere}
       #app.tm-member .tm-empty{padding:12px 0;color:#75839a}
-      #app.tm-member .tm-toast{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translate(-50%,140px);padding:11px 18px;border:1px solid #596b86;border-radius:14px;background:#40516c;color:#fff;box-shadow:0 12px 32px #26344924;transition:transform .25s}
+      #app.tm-member .tm-toast{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translate(-50%,140px);padding:11px 18px;border:1px solid #7246c7;border-radius:14px;background:#482883;color:#fff;box-shadow:0 12px 32px #37205d35;transition:transform .25s}
       #app.tm-member .tm-toast.visible{transform:translate(-50%,0)}
-      @media(max-width:680px){#app.tm-member{padding:18px 14px 52px}.tm-grid{grid-template-columns:1fr!important}.tm-grid3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tm-card{padding:18px!important}}
+      @media(max-width:680px){#app.tm-member{padding:18px 14px 52px}#app.tm-member .tm-grid{grid-template-columns:minmax(0,1fr)!important;min-width:0}#app.tm-member .tm-card{min-width:0;padding:18px!important}.tm-grid3{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
       @media(max-width:390px){#app.tm-member .tm-grid3{grid-template-columns:1fr!important}#app.tm-member .tm-total{font-size:38px}}
       @media(prefers-reduced-motion:reduce){#app.tm-member *,#app.tm-member *::before,#app.tm-member *::after{animation:none!important;transition:none!important}}
     `;
@@ -129,7 +141,7 @@
     const earned = credits.filter(row => row.status === 'earned');
     const pending = credits.filter(row => row.status === 'pending');
     const total = earned.reduce((sum, row) => sum + Number(row.reward_amount || 10000), 0);
-    return `<section class="tm-card tm-referral"><div class="tm-label">Member referrals</div><h2 style="margin-top:5px">Invite friends. Earn a fixed reward.</h2><p class="tm-muted">You receive ₦10,000 for each referred member after their application is approved and their payment is independently confirmed. Pending referrals are not yet earned; reward terms and payout timing apply.</p><div class="tm-code">Your invite code: ${esc(code)}</div><div class="tm-code" id="tmInviteUrl">${esc(inviteUrl)}</div><div class="tm-row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="tm-button tm-primary" data-tm-copy>Copy invite link</button><button type="button" class="tm-button" data-tm-share>Share invite</button></div><div class="tm-grid3" style="margin-top:14px"><div class="tm-stat"><small>Earned rewards</small><b>${money(total)}</b></div><div class="tm-stat"><small>Successful referrals</small><b>${earned.length}</b></div><div class="tm-stat"><small>Awaiting verification</small><b>${pending.length}</b></div></div><p class="tm-muted" style="margin-top:12px">Referral rewards are fixed and verified. There is no random cash-prize or vehicle spin.</p></section>`;
+    return `<section class="tm-card tm-referral" id="tm-referrals"><div class="tm-label">Member referrals</div><h2 style="margin-top:5px">Invite friends. Earn a fixed reward.</h2><p class="tm-muted">You receive ₦10,000 for each referred member after their application is approved and their payment is independently confirmed. Pending referrals are not yet earned; reward terms and payout timing apply.</p><div class="tm-code">Your invite code: ${esc(code)}</div><div class="tm-code" id="tmInviteUrl">${esc(inviteUrl)}</div><div class="tm-row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="tm-button tm-primary" data-tm-copy>Copy invite link</button><button type="button" class="tm-button" data-tm-share>Share invite</button></div><div class="tm-grid3" style="margin-top:14px"><div class="tm-stat"><small>Earned rewards</small><b>${money(total)}</b></div><div class="tm-stat"><small>Successful referrals</small><b>${earned.length}</b></div><div class="tm-stat"><small>Awaiting verification</small><b>${pending.length}</b></div></div><p class="tm-muted" style="margin-top:12px">Referral rewards are fixed and verified. There is no random cash-prize or vehicle spin.</p></section>`;
   }
 
   function accountCard(details) {
@@ -167,11 +179,12 @@
     const name = profile.full_name || app.full_name || phone || 'Member';
 
     return `<div class="tm-stack" data-telectro-member-dashboard>
-      <div class="tm-head"><div><div class="tm-label" style="color:#287f84">Member dashboard</div><h1>Welcome back, ${esc(name.split(' ')[0])}</h1><p class="tm-muted">Your membership, payment progress, and account details.</p></div><span class="tm-spacer"></span><button type="button" class="tm-button" data-tm-refresh>Refresh dashboard</button></div>
+      <div class="tm-head"><div><div class="tm-label" style="color:#6c3bff">Member dashboard</div><h1>Welcome back, ${esc(name.split(' ')[0])}</h1><p class="tm-muted">Your membership, payment progress, and account details.</p></div><span class="tm-spacer"></span><div class="tm-menu-wrap"><button type="button" class="tm-menu-trigger" data-tm-menu-toggle aria-label="Open dashboard menu" aria-expanded="false" aria-controls="tmDashboardMenu">⋮</button><div class="tm-menu" id="tmDashboardMenu" hidden><button type="button" data-tm-jump="#tm-package">Membership package</button><button type="button" data-tm-jump="#tm-payment-history">Payment history</button><button type="button" data-tm-jump="#tm-referrals">My referrals</button><div class="tm-menu-divider"></div><button type="button" data-tm-refresh>Refresh dashboard</button></div></div></div>
       <section class="tm-card tm-hero" id="tmTotalHero"><div class="tm-label">Total received</div><div class="tm-total">${money(total)}</div><div class="tm-muted">Across ${paid.length} paid month(s) · Member since ${esc(memberSince)}</div><div class="tm-bars">${bars}</div><div class="tm-bar-labels">${[1,2,3,4,5].map(i=>`<span>Month ${i}</span>`).join('')}</div></section>
+      <section class="tm-card tm-package" id="tm-package"><div class="tm-label" style="color:#6c3bff">Your TELECTRO membership</div><h2>Five-month membership package</h2><div class="tm-package-price">₦75,000</div><div class="tm-muted">Package includes one mobile phone, three power banks, and access to your member dashboard.</div><div class="tm-package-products"><span>📱 1 mobile phone</span><span>🔋 3 power banks</span><span>🗓️ 5 months</span></div><div class="tm-line" style="margin-top:16px"><span>Membership payment</span>${status(app.payment_status)}</div><div class="tm-line"><span>Payment date recorded by Telectro</span><b class="tm-payment-date">${app.payment_status === 'confirmed' ? esc(date(app.payment_confirmed_on)) : 'Not confirmed'}</b></div></section>
       <div class="tm-grid"><section class="tm-card"><h2>Months paid</h2><div class="tm-muted">of your 5-month membership</div><div class="tm-ring-wrap"><svg class="tm-ring" viewBox="0 0 120 120" role="img" aria-label="${paid.length} of 5 months paid"><defs><linearGradient id="tm-gradient"><stop offset="0" stop-color="#5574c9"/><stop offset="1" stop-color="#36a47e"/></linearGradient></defs><circle class="tm-ring-track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="tm-ring-bar" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="${326.7 * (1 - Math.min(paid.length,5)/5)}"/></svg><div class="tm-ring-label"><b>${paid.length}/5</b><span class="tm-muted">months</span></div></div><div class="tm-chip-row"><span class="tm-chip">Paid <b>${paid.length}</b></span><span class="tm-chip">Planned <b>${planned.length}</b></span><span class="tm-chip">Failed <b>${failed.length}</b></span></div></section>
       <section class="tm-card"><h2>Your journey</h2><div class="tm-muted">Application to delivery · <b>${progress}%</b></div><ol class="tm-timeline">${timeline}</ol></section></div>
-      <div class="tm-grid"><section class="tm-card"><h2>Monthly payouts</h2><p class="tm-muted">Recorded payout history</p>${paymentRows(payouts)}</section><section class="tm-card"><h2>Month by month</h2><p class="tm-muted">Your membership at a glance</p>${schedule}</section></div>
+      <div class="tm-grid"><section class="tm-card" id="tm-payment-history"><h2>Monthly payouts</h2><p class="tm-muted">Payment history and dates recorded by an administrator.</p>${paymentRows(payouts)}</section><section class="tm-card"><h2>Month by month</h2><p class="tm-muted">Your membership at a glance</p>${schedule}</section></div>
       <div class="tm-grid">${accountCard(details)}<section class="tm-card"><h2>Your details</h2><p class="tm-muted">Contact Telectro support to update your application information.</p><div class="tm-line"><span>Phone</span><b class="tm-amount">${esc(app.phone || phone || '—')}</b></div><div class="tm-line"><span>Login ID</span><b class="tm-amount">${esc(phone || '—')}</b></div><div class="tm-line"><span>Member since</span><b class="tm-amount">${esc(memberSince)}</b></div><div class="tm-line"><span>Application</span>${status(app.application_status)}</div><div class="tm-line"><span>Payment</span>${status(app.payment_status)}</div></section></div>
       ${referralCard(profile, credits)}
     </div>`;
@@ -266,6 +279,29 @@
   }, true);
 
   document.addEventListener('click', async event => {
+    const menuToggle = event.target.closest('[data-tm-menu-toggle]');
+    const menu = $('tmDashboardMenu');
+    if (menuToggle && menu) {
+      menu.hidden = !menu.hidden;
+      menuToggle.setAttribute('aria-expanded', String(!menu.hidden));
+      return;
+    }
+    const jump = event.target.closest('[data-tm-jump]');
+    if (jump) {
+      const target = document.querySelector(jump.dataset.tmJump);
+      if (target) {
+        menu.hidden = true;
+        $('[data-tm-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+        target.scrollIntoView({ behavior:'smooth', block:'start' });
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll:true });
+      }
+      return;
+    }
+    if (menu && !menu.hidden && !event.target.closest('.tm-menu-wrap')) {
+      menu.hidden = true;
+      $('[data-tm-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+    }
     const view = event.target.closest('[data-tm-view-account]');
     if (view) {
       const privateDetails = view.parentElement.querySelector('[data-tm-account-private]');
