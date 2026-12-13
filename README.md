@@ -36,6 +36,8 @@ The code is integration-ready, but it will not authenticate or persist records u
 6. Create the first admin by registering its account, then run the commented role-promotion SQL at the bottom of `supabase/schema.sql` with the actual admin email. Keep admin access limited to trusted staff.
 7. Deploy the static website (for example, on Vercel or GitHub Pages) and set the matching Supabase Auth redirect URL.
 
+If signup or login reports that the authentication service cannot be reached, verify that the Supabase project is active and that `supabase-config.js` contains that project's URL and publishable key. Also check the browser's network access to the Supabase Auth endpoint.
+
 ## Manual payment review
 
 The website displays the configured admin bank-transfer details; it does not process payments through an online provider. Members submit their application after making payment, and the application remains pending until an admin independently checks the payment records and updates the application. No withdrawal feature is included. Never trust a browser-side payment claim as proof of payment, and never ask members for bank PINs, passwords, or OTPs.
