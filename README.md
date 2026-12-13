@@ -9,7 +9,7 @@ Responsive Telectro membership website with Supabase-backed account authenticati
 - Manual payment confirmation and admin-only application review
 - Private member view protected by PostgreSQL row-level security
 - Server-side new-application email notification through Resend
-- Responsive premium dark UI with reduced-motion support
+- Responsive light landing page and member/admin dashboards with reduced-motion support
 
 Members see the admin's bank-transfer details after signup and submit an application when they say they have paid. Submissions remain pending and the member dashboard stays locked until an admin independently verifies the payment and reviews the application. The member's click is only a request for review; it does not mark a payment as paid.
 
