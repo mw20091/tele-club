@@ -25,7 +25,9 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 #pub .landing-actions .b:not(.q){background:#fff!important;color:var(--landing-blue)!important}
 #pub .landing-actions .b.q{background:transparent!important;color:#fff!important;border-color:#ffffff70!important}
 #pub .offer-card{padding:28px;border-radius:22px;background:#fff;color:var(--landing-text);box-shadow:0 25px 60px #0003}
-#pub .offer-visual{display:flex;align-items:center;justify-content:center;gap:14px;height:176px;margin-bottom:20px;border-radius:15px;background:linear-gradient(140deg,#e6edff,#f4f7ff);font-size:70px}
+#pub .offer-visual{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:10px;height:190px;margin-bottom:20px;padding:12px;border-radius:15px;background:linear-gradient(140deg,#fff1f7,#f4efff)}
+#pub .offer-visual img{width:100%;height:100%;min-width:0;object-fit:contain;border-radius:11px}
+#pub .offer-visual img:last-child{object-fit:cover}
 #pub .offer-label{color:var(--landing-muted);font-size:12px;font-weight:700;letter-spacing:.7px}
 #pub .offer-price{margin-top:5px;color:var(--landing-blue);font-size:38px;font-weight:900;line-height:1.2}
 #pub .offer-muted{margin:2px 0;color:var(--landing-muted);font-size:14px}
@@ -49,6 +51,13 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 #pub .landing-step h3{margin-top:15px;font-size:17px}
 #pub .package-card{max-width:680px;margin:auto;padding:36px;border-radius:20px;background:#fff;text-align:center;box-shadow:0 10px 35px #17243b0c}
 #pub .package-card .offer-price{margin-top:8px}
+#pub .package-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0;text-align:left}
+#pub .package-product{overflow:hidden;border:1px solid #e8d8ff;border-radius:16px;background:linear-gradient(145deg,#fff,#fbf8ff)}
+#pub .package-product img{display:block;width:100%;height:205px;padding:8px;background:#fff;object-fit:contain}
+#pub .package-product div{padding:16px}
+#pub .product-kicker{color:#6940dd;font-size:10px;font-weight:800;letter-spacing:1.3px}
+#pub .package-product h3{margin:5px 0;color:var(--landing-text);font-size:17px}
+#pub .package-product p{color:var(--landing-muted);font-size:13px;line-height:1.55}
 #pub .package-card ul{max-width:410px;margin:24px auto;text-align:left;list-style:none}
 #pub .package-card li{padding:9px 0;border-bottom:1px solid #edf0f5;color:#40516b}
 #pub .package-card li:before{content:"✓";margin-right:12px;color:var(--landing-green);font-weight:800}
@@ -69,10 +78,34 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 @media(max-width:620px){.navlinks{display:none}#pub .landing-section{padding:58px 0}#pub .benefit-grid{grid-template-columns:1fr}#pub .landing-hero{padding:58px 0}#pub .landing-hero h1{font-size:clamp(36px,10vw,50px)}#pub .package-card{padding:28px 20px}#pub .footer-row{flex-direction:column}}
 @media(max-width:430px){#pub .steps-grid{grid-template-columns:1fr}#pub .offer-items{flex-wrap:wrap}#pub .landing-actions .b{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+dialog#dlg{position:relative;max-width:440px;padding:34px;background:#fff;color:#26334a;border:1px solid #e5e9f1;border-radius:24px;box-shadow:0 28px 90px #130a2a3b}
+dialog#dlg::backdrop{background:#1b1234a8;backdrop-filter:blur(8px)}
+#dlg .auth-close{position:absolute;top:15px;right:17px;display:grid;width:36px;height:36px;place-items:center;border:1px solid #e8eaf0;border-radius:50%;background:#fff;color:#667085;font-size:23px}
+#dlg .auth-heading{padding-right:25px;margin-bottom:22px}
+#dlg .auth-eyebrow{color:#7044db;font-size:10px;font-weight:800;letter-spacing:1.5px}
+#dlg .auth-heading h2{margin:7px 0 5px;color:#202b40;font-size:27px;letter-spacing:-.7px}
+#dlg .auth-heading p,#dlg .auth-switch-hint{margin:0;color:#6b7486;font-size:13px}
+#dlg .auth-tabs{gap:7px;padding:5px;margin:0 0 22px;background:#f3f1f8;border:1px solid #ece8f3;border-radius:13px}
+#dlg .auth-tabs button{min-height:42px;border-radius:9px;color:#737b8c;font-size:13px}
+#dlg .auth-tabs button.on{background:#fff;color:#6133c5;box-shadow:0 2px 8px #2b20400f}
+#dlg form .f{margin:0 0 16px}
+#dlg form label{margin-bottom:6px;color:#344054;font-size:12px}
+#dlg input{min-height:46px;background:#fff!important;color:#202b40!important;border:1px solid #d6dbe5!important;border-radius:11px!important}
+#dlg input::placeholder{color:#98a1b2!important}
+#dlg input:focus{border-color:#8052e5!important;box-shadow:0 0 0 3px #8052e51c!important}
+#dlg #ab{min-height:47px;margin-top:3px;border-radius:11px;background:linear-gradient(110deg,#6c3bff,#e847a5 58%,#ff7552)!important;color:#fff!important}
+#dlg .msg{color:#677286}
+#dlg .msg.er{color:#bd2d52}
+#dlg .msg.ok{color:#10805c}
+#dlg .auth-footer{display:flex;justify-content:space-between;gap:12px;margin-top:5px}
+#dlg .lk{color:#6640c7}
+#dlg .auth-close-text{color:#778094}
+#dlg .auth-switch-hint{margin-top:22px;padding-top:16px;border-top:1px solid #eef0f4;text-align:center;font-size:12px}
+@media(max-width:620px){#pub .package-products{grid-template-columns:1fr}#pub .package-product{display:grid;grid-template-columns:130px 1fr;align-items:center}#pub .package-product img{height:170px}dialog#dlg{padding:30px 22px}}
 </style>
 </head><body>
 <div id="boot"><div class="spin"></div></div>
-<header class="nav"><div class="wrap nb landing-nav"><a class="logo" href="/"><i>T.</i>TELECTRO</a><nav class="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#benefits">Benefits</a><a href="#how">How it works</a><a href="#package">Membership</a></nav><nav id="navR" aria-label="Account navigation"><button class="b q sm" data-open="login">Log in</button><button class="b sm" data-open="signup">Join</button></nav></div></header>
+<header class="nav"><div class="wrap nb landing-nav"><a class="logo" href="/"><i>T.</i>TELECTRO</a><nav class="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#benefits">Benefits</a><a href="#how">How it works</a><a href="#package">Membership</a></nav><nav id="navR" aria-label="Account navigation"><button class="b q sm" data-open="login">Log in</button><button class="b sm" data-open="signup">Create account</button></nav></div></header>
 <main id="pub">
  <section class="landing-hero">
   <div class="wrap landing-grid">
@@ -80,15 +113,15 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
     <div class="landing-tag">Technology · Opportunity · Empowerment</div>
     <h1>Empowering people. Building financial stability.</h1>
     <p>Join TELECTRO MEMBERSHIP and take a step towards digital empowerment. Access essential technology, manage your membership and track your progress from one simple dashboard.</p>
-    <div class="landing-actions"><button class="b" data-open="signup">Apply now <span aria-hidden="true">→</span></button><a class="b q" href="#how">Discover how it works</a></div>
+    <div class="landing-actions"><button class="b" data-open="signup">Create your account <span aria-hidden="true">→</span></button><button class="b q" data-open="login">Already a member? Log in</button></div>
    </div>
    <article class="offer-card" aria-label="TELECTRO membership package">
-    <div class="offer-visual" aria-hidden="true"><span>📱</span><span>🔋</span></div>
+    <div class="offer-visual"><img src="/assets/tecno-camon-slim.jpeg" alt="Tecno Camon Slim phone in burgundy"><img src="/assets/power-bank.jpeg" alt="Multi-port power bank with digital charge display"></div>
     <div class="offer-label">TELECTRO MEMBERSHIP PACKAGE</div>
     <div class="offer-price">₦75,000</div>
     <p class="offer-muted">Five-month membership</p>
-    <div class="offer-items"><div><b>1 Phone</b><span>Mobile device</span></div><div><b>3 Power Banks</b><span>Portable power</span></div></div>
-    <button class="b offer-button" data-open="signup">Become a member</button>
+    <div class="offer-items"><div><b>1 Tecno Camon Slim</b><span>Mobile phone</span></div><div><b>3 Power Banks</b><span>Multi-device portable charging</span></div></div>
+    <button class="b offer-button" data-open="signup">Create account to apply</button>
    </article>
   </div>
  </section>
@@ -118,7 +151,11 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
   <div class="wrap"><div class="section-heading"><h2>Choose your membership</h2><p>One membership. Clear steps. Transparent tracking.</p></div>
    <article class="package-card">
     <div class="landing-tag">TELECTRO FIVE-MONTH PLAN</div><div class="offer-price">₦75,000</div><p class="offer-muted">One-time stated membership package fee</p>
-    <ul><li>One mobile phone</li><li>Three power banks</li><li>Five-month membership</li><li>Personal member dashboard</li><li>Application and payment tracking</li><li>Product delivery updates</li></ul>
+    <div class="package-products">
+     <article class="package-product"><img src="/assets/tecno-camon-slim.jpeg" alt="Tecno Camon Slim smartphone"><div><span class="product-kicker">INCLUDED PHONE</span><h3>Tecno Camon Slim</h3><p>A Tecno Camon Slim smartphone is included in the membership package.</p></div></article>
+     <article class="package-product"><img src="/assets/power-bank.jpeg" alt="Power bank featuring USB-C charging, always-on mode, and multiple device ports"><div><span class="product-kicker">THREE INCLUDED</span><h3>Multi-port power banks</h3><p>Charge up to five devices at once, power compatible USB-C laptops, and use Always-On mode for low-current devices.</p></div></article>
+    </div>
+    <ul><li>One Tecno Camon Slim mobile phone</li><li>Three multi-port power banks</li><li>Five-month membership</li><li>Personal member dashboard</li><li>Application and payment tracking</li><li>Product delivery updates</li></ul>
     <button class="b" data-open="signup">Apply for membership <span aria-hidden="true">→</span></button>
    </article>
   </div>
@@ -138,7 +175,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
  <footer class="landing-footer"><div class="wrap footer-row"><div><div class="footer-logo">TELECTRO.</div><p>Empowering people through technology.</p></div><p>© <span id="yr"></span> TELECTRO MEMBERSHIP. All rights reserved.</p><p>Confirm the terms, eligibility, availability and refund policy before paying. Never share your PIN, OTP or password.</p></div></footer>
 </main>
 <main id="app" class="wrap hidden"></main>
-<dialog id="dlg"><div class="tabs"><button id="tLogin" type="button">Log in</button><button id="tSign" type="button">Create account</button></div><form id="af"><div class="f hidden" id="nmF"><label for="an">Full name</label><input id="an" autocomplete="name" maxlength="120"></div><div class="f"><label for="ae">Email</label><input id="ae" type="email" autocomplete="email" required maxlength="254"></div><div class="f"><label for="apw">Password</label><input id="apw" type="password" minlength="8" autocomplete="current-password" required></div><button class="b" id="ab" style="width:100%" type="submit">Log in</button><p class="msg" id="am" role="status" aria-live="polite"></p><div style="display:flex;justify-content:space-between"><button class="lk" id="fg" type="button">Forgot password?</button><button class="lk" id="cl" type="button" style="color:var(--mut)">Close</button></div></form></dialog><div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="authTitle"><button class="auth-close" id="cl" type="button" aria-label="Close dialog">×</button><div class="auth-heading"><span class="auth-eyebrow">SECURE MEMBERSHIP ACCESS</span><h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to continue to your TELECTRO dashboard.</p></div><div class="tabs auth-tabs" role="tablist" aria-label="Account access"><button id="tLogin" type="button" role="tab">Log in</button><button id="tSign" type="button" role="tab">Create account</button></div><form id="af"><div class="f hidden" id="nmF"><label for="an">Full name</label><input id="an" autocomplete="name" maxlength="120" placeholder="Enter your full name"></div><div class="f"><label for="ae">Email address</label><input id="ae" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div><div class="f"><label for="apw">Password</label><input id="apw" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></div><button class="b" id="ab" style="width:100%" type="submit">Log in</button><p class="msg" id="am" role="status" aria-live="polite"></p><div class="auth-footer"><button class="lk" id="fg" type="button">Forgot password?</button><button class="lk auth-close-text" type="button" onclick="document.getElementById('dlg').close()">Close</button></div></form><p class="auth-switch-hint" id="authSwitchHint">New to TELECTRO? Choose Create account above to get started.</p></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
 <script>
 'use strict';
@@ -152,8 +189,8 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 function say(el,t,k=''){el.textContent=t;el.className='msg '+k}
 const boot=()=>{$('boot').classList.add('x')},show=v=>{$('pub').classList.toggle('hidden',v!=='pub');$('app').classList.toggle('hidden',v!=='app');scrollTo(0,0)};
 $('yr').textContent=new Date().getFullYear();
-function nav(){$('navR').innerHTML=U?`<span>${esc(P?.full_name||U.email)}${P?.role==='admin'?' · <b style="color:var(--acc2)">Admin</b>':''}</span><button class="b q sm" data-act="out">Sign out</button>`:`<button class="b q sm" data-open="login">Log in</button><button class="b sm" data-open="signup">Join</button>`}
-function setMode(m){mode=m;$('tLogin').classList.toggle('on',m==='login');$('tSign').classList.toggle('on',m==='signup');$('nmF').classList.toggle('hidden',m!=='signup');$('an').required=m==='signup';$('ab').textContent=m==='signup'?'Create account':'Log in';$('apw').autocomplete=m==='signup'?'new-password':'current-password';$('fg').classList.toggle('hidden',m==='signup');say($('am'),'')}
+function nav(){$('navR').innerHTML=U?`<span>${esc(P?.full_name||U.email)}${P?.role==='admin'?' · <b style="color:var(--acc2)">Admin</b>':''}</span><button class="b q sm" data-act="out">Sign out</button>`:`<button class="b q sm" data-open="login">Log in</button><button class="b sm" data-open="signup">Create account</button>`}
+function setMode(m){mode=m;$('tLogin').classList.toggle('on',m==='login');$('tLogin').setAttribute('aria-selected',String(m==='login'));$('tSign').classList.toggle('on',m==='signup');$('tSign').setAttribute('aria-selected',String(m==='signup'));$('nmF').classList.toggle('hidden',m!=='signup');$('an').required=m==='signup';$('ab').textContent=m==='signup'?'Create account':'Log in';$('authTitle').textContent=m==='signup'?'Create your TELECTRO account':'Welcome back';$('authDescription').textContent=m==='signup'?'Sign up to apply for membership and track your progress.':'Log in to continue to your TELECTRO dashboard.';$('authSwitchHint').textContent=m==='signup'?'Already have an account? Choose Log in above.':'New to TELECTRO? Choose Create account above to get started.';$('apw').autocomplete=m==='signup'?'new-password':'current-password';$('fg').classList.toggle('hidden',m==='signup');say($('am'),'')}
 function openAuth(m){setMode(m);$('dlg').showModal()}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openAuth(o.dataset.open)});
 $('tLogin').onclick=()=>setMode('login');$('tSign').onclick=()=>setMode('signup');$('cl').onclick=()=>$('dlg').close();
