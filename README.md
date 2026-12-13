@@ -17,13 +17,23 @@ The listed offer is ₦75,000 for a five-month membership, with one mobile phone
 
 ## Configure backend services
 
-The code is integration-ready, but it will not authenticate or persist records until the project owner completes these setup steps:
+The browser is configured to use the current Supabase project in `supabase-config.js`. A publishable key is intended for browser use; **never** place a secret key, database password, or email-provider secret in that file.
 
-1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
-   For an existing project, also run `supabase/admin-payment-date-migration.sql` before using administrator-entered payment dates.
-2. Copy the project URL and public anon key into `supabase-config.js`. The anon key is intended for browser use; **never** place a service-role key or email-provider secret in this file.
-3. In Supabase Auth, configure the site URL and allowed redirect URLs for the deployed domain, enable email confirmation, and configure production SMTP.
-4. Deploy `supabase/functions/application-notification` and set its server-side secrets:
+To initialize a new Supabase project, run these SQL files in the SQL Editor in order:
+
+1. `supabase/schema.sql`
+2. `supabase/member-payouts-migration.sql`
+3. `supabase/admin-payment-date-migration.sql`
+4. `supabase/referral-rewards-migration.sql`
+
+Then configure Supabase Auth:
+
+1. Enable the Email provider and email/password sign-in. The website uses email/password authentication; phone/SMS auth is not required.
+2. Set the Site URL to `https://tele-club-ysap.vercel.app` and add it to the allowed redirect URLs. Also add `http://localhost:4173` when testing locally.
+3. Keep email confirmation enabled for production and configure custom SMTP before inviting members; Supabase's default email service is rate-limited.
+4. Create an administrator account through signup, confirm its email, then run the role-promotion SQL at the bottom of `supabase/schema.sql` with that administrator's email. Keep admin access limited to trusted staff.
+
+To enable application-notification emails, deploy `supabase/functions/application-notification` and set its server-side secrets:
 
    ```sh
    supabase secrets set ADMIN_EMAIL=admin@example.com
@@ -32,9 +42,7 @@ The code is integration-ready, but it will not authenticate or persist records u
    ```
 
    Supabase supplies `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions. Do not copy the service-role key into the browser.
-5. Verify the sender domain with Resend. Test signup verification email and the notification email before launching.
-6. Create the first admin by registering its account, then run the commented role-promotion SQL at the bottom of `supabase/schema.sql` with the actual admin email. Keep admin access limited to trusted staff.
-7. Deploy the static website (for example, on Vercel or GitHub Pages) and set the matching Supabase Auth redirect URL.
+Verify the sender domain with Resend and test verification and notification emails before launch.
 
 If signup or login reports that the authentication service cannot be reached, verify that the Supabase project is active and that `supabase-config.js` contains that project's URL and publishable key. Also check the browser's network access to the Supabase Auth endpoint.
 

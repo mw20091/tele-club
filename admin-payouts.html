@@ -14,9 +14,9 @@
 <main class="card">
   <a class="brand" href="/"><i>T.</i> TELECTRO</a>
   <h1>Administrator sign in</h1>
-  <p class="sub">Sign in with your admin account’s mobile number and password.</p>
+  <p class="sub">Sign in with your administrator email and password.</p>
   <form id="loginForm">
-    <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+2348012345678" maxlength="20" required></div>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" maxlength="254" required></div>
     <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required></div>
     <button id="submit" type="submit">Sign in to admin dashboard</button>
     <p class="msg" id="message" role="status" aria-live="polite"></p>
@@ -30,10 +30,9 @@
 const config=window.TELECTRO_CONFIG||{};
 const client=window.supabase&&config.url&&config.anonKey?window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const $=id=>document.getElementById(id);
-function normalizePhone(value){const trimmed=value.trim(),hadPlus=trimmed.startsWith('+');let digits=trimmed.replace(/\D/g,'');if(!digits)return '';if(digits.startsWith('00'))digits=digits.slice(2);if(digits.startsWith('0')&&digits.length===11)digits=`234${digits.slice(1)}`;else if(!hadPlus&&digits.length===10)digits=`234${digits}`;if(digits.length<8||digits.length>15)return '';return `+${digits}`}
 async function redirectIfAdmin(){if(!client)return;const {data:{session}}=await client.auth.getSession();if(!session)return;const {data,error}=await client.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(!error&&data?.role==='admin')location.replace('/');else await client.auth.signOut()}
 redirectIfAdmin();
-$('loginForm').addEventListener('submit',async event=>{event.preventDefault();const button=$('submit'),message=$('message');message.textContent='';if(!client){message.textContent='Authentication is not configured. Check supabase-config.js.';return}const phone=normalizePhone($('phone').value),password=$('password').value;if(!phone){message.textContent='Enter a valid phone number, including your country code.';return}button.disabled=true;button.textContent='Signing in…';try{const {data,error}=await client.auth.signInWithPassword({phone,password});if(error)throw error;const {data:profile,error:profileError}=await client.from('profiles').select('role').eq('id',data.user.id).maybeSingle();if(profileError||profile?.role!=='admin'){await client.auth.signOut();throw new Error('This account does not have administrator access.')}location.replace('/')}catch(error){message.textContent=error.message||'Sign-in failed. Check your mobile number and password.';button.disabled=false;button.textContent='Sign in to admin dashboard'}});
+$('loginForm').addEventListener('submit',async event=>{event.preventDefault();const button=$('submit'),message=$('message');message.textContent='';if(!client){message.textContent='Authentication is not configured. Check supabase-config.js.';return}const email=$('email').value.trim(),password=$('password').value;button.disabled=true;button.textContent='Signing in…';try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;const {data:profile,error:profileError}=await client.from('profiles').select('role').eq('id',data.user.id).maybeSingle();if(profileError||profile?.role!=='admin'){await client.auth.signOut();throw new Error('This account does not have administrator access.')}location.replace('/')}catch(error){message.textContent=error instanceof TypeError||/load failed|failed to fetch|network request failed/i.test(error.message||'')?'Cannot connect to the Supabase sign-in service. Check the project URL, publishable key, and network connection.':error.message||'Sign-in failed. Check your email and password.';button.disabled=false;button.textContent='Sign in to admin dashboard'}});
 </script>
 </body>
 </html>
