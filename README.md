@@ -20,6 +20,7 @@ The listed offer is ₦75,000 for a five-month membership, with one mobile phone
 The code is integration-ready, but it will not authenticate or persist records until the project owner completes these setup steps:
 
 1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
+   For an existing project, also run `supabase/admin-payment-date-migration.sql` before using administrator-entered payment dates.
 2. Copy the project URL and public anon key into `supabase-config.js`. The anon key is intended for browser use; **never** place a service-role key or email-provider secret in this file.
 3. In Supabase Auth, configure the site URL and allowed redirect URLs for the deployed domain, enable email confirmation, and configure production SMTP.
 4. Deploy `supabase/functions/application-notification` and set its server-side secrets:
@@ -38,6 +39,8 @@ The code is integration-ready, but it will not authenticate or persist records u
 ## Manual payment review
 
 The website displays the configured admin bank-transfer details; it does not process payments through an online provider. Members submit their application after making payment, and the application remains pending until an admin independently checks the payment records and updates the application. No withdrawal feature is included. Never trust a browser-side payment claim as proof of payment, and never ask members for bank PINs, passwords, or OTPs.
+
+Admins enter the verified calendar date when confirming a member's package payment and when recording a paid monthly payout. Members can see these admin-entered dates in their package details and payment history; the site does not infer a payment date.
 
 ## Local preview
 
